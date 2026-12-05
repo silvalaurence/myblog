@@ -140,46 +140,50 @@
                     </a>
                 </header>
 
-                <section class="relative mx-auto max-w-[1040px] cursor-pointer px-6 pb-16 pt-20 text-center select-none sm:pt-28" title="Click to stamp">
-                    <h1 class="rise text-[42px] font-semibold leading-[1.08] tracking-[-0.045em] text-black sm:text-[64px]" style="animation-delay: 40ms">
-                        A blog for
-                        <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 align-middle sm:px-5" style="animation-delay: 180ms">
-                            <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
-                                <svg id="youtube-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
-                                    <rect width="24" height="24" rx="7" fill="#FF0033" />
-                                    <path d="M10 8.2 16 12l-6 3.8z" fill="white" />
-                                </svg>
-                                <canvas id="youtube-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+                <section class="relative mx-auto max-w-[1040px] cursor-pointer px-6 pb-24 pt-20 text-center select-none sm:pt-28" title="Click to stamp">
+                    <h1 class="rise text-[42px] font-semibold leading-[1.08] tracking-[-0.045em] text-black sm:text-[64px]" aria-label="A blog for YouTubers, streamers, and gamers" style="animation-delay: 40ms">
+                        <span class="block">A blog for</span>
+                        <span class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[clamp(1rem,4vw,3rem)] tracking-tight sm:gap-3">
+                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 180ms">
+                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                                    <svg id="youtube-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect width="24" height="24" rx="7" fill="#FF0033" />
+                                        <path d="M10 8.2 16 12l-6 3.8z" fill="white" />
+                                    </svg>
+                                    <canvas id="youtube-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+                                </span>
+                                YouTubers
                             </span>
-                            YouTubers
-                        </span>,
-                        <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 align-middle sm:px-5" style="animation-delay: 260ms">
-                            <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
-                                <svg id="twitch-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
-                                    <rect width="24" height="24" rx="7" fill="#9146FF" />
-                                    <path d="M7 5.5h11v9l-3.7 3.7h-2.6l-2.5 2.3V18H7z" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round" />
-                                </svg>
-                                <canvas id="twitch-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 260ms">
+                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                                    <svg id="twitch-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect width="24" height="24" rx="7" fill="#9146FF" />
+                                        <path d="M7 5.5h11v9l-3.7 3.7h-2.6l-2.5 2.3V18H7z" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round" />
+                                    </svg>
+                                    <canvas id="twitch-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+                                </span>
+                                streamers
                             </span>
-                            streamers
+                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 340ms">
+                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                                    <svg id="gamepad-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
+                                        <rect width="24" height="24" rx="7" fill="#0A84FF" />
+                                        <path d="M8 8h8a3 3 0 0 1 3 2.4l1 4.2a1.8 1.8 0 0 1-3 1.7l-2-1.8H9l-2 1.8a1.8 1.8 0 0 1-3-1.7l1-4.2A3 3 0 0 1 8 8Z" fill="none" stroke="white" stroke-width="1.5" />
+                                        <path d="M8 10v4m-2-2h4m4 0h.1m2-1h.1" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                                    </svg>
+                                    <canvas id="gamepad-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
+                                </span>
+                                gamers
+                            </span>
                         </span>
-                        <br class="hidden sm:block">
-                        and
-                        <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 align-middle sm:px-5" style="animation-delay: 340ms">
-                            <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
-                                <svg id="gamepad-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
-                                    <rect width="24" height="24" rx="7" fill="#0A84FF" />
-                                    <path d="M8 8h8a3 3 0 0 1 3 2.4l1 4.2a1.8 1.8 0 0 1-3 1.7l-2-1.8H9l-2 1.8a1.8 1.8 0 0 1-3-1.7l1-4.2A3 3 0 0 1 8 8Z" fill="none" stroke="white" stroke-width="1.5" />
-                                    <path d="M8 10v4m-2-2h4m4 0h.1m2-1h.1" stroke="white" stroke-width="1.5" stroke-linecap="round" />
-                                </svg>
-                                <canvas id="gamepad-3d" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-300" aria-hidden="true"></canvas>
-                            </span>
-                            gamers
-                        </span>
-                        to share what they make.
                     </h1>
+                    <p class="rise mx-auto mt-4 max-w-xl text-base leading-6 text-[#52525b] sm:text-lg" style="animation-delay: 420ms">
+                        Share what you’re playing and making.
+                    </p>
 
-                    <canvas id="stamp-canvas" class="pointer-events-none absolute inset-0 z-20 h-full w-full" aria-hidden="true"></canvas>
+                    <div class="pointer-events-none absolute inset-x-6 bottom-0 flex justify-center" aria-hidden="true">
+                        <canvas id="stamp-canvas" class="h-20 w-full max-w-[22rem]"></canvas>
+                    </div>
                 </section>
 
                 <section id="features" class="relative mx-auto max-w-[1000px] px-6 pb-28">
@@ -571,12 +575,12 @@
 
             if (stampCanvas) {
                 try {
-                    const hero = stampCanvas.parentElement;
+                    const hero = stampCanvas.closest('section');
                     const renderer = new THREE.WebGLRenderer({ canvas: stampCanvas, alpha: true, antialias: true });
                     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
                     const scene = new THREE.Scene();
-                    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+                    const camera = new THREE.OrthographicCamera(-8, 8, 2.75, -2.75, 0.1, 100);
                     camera.position.z = 7;
 
                     const stampTextureCanvas = document.createElement('canvas');
@@ -623,11 +627,17 @@
                     scene.add(group);
 
                     const resizeStamp = () => {
-                        const width = hero.clientWidth;
-                        const height = hero.clientHeight;
+                        const width = stampCanvas.clientWidth;
+                        const height = stampCanvas.clientHeight;
+                        const aspect = width / Math.max(height, 1);
+                        const viewHeight = Math.max(5.5, 16 / aspect);
                         renderer.setSize(width, height, false);
-                        camera.aspect = width / Math.max(height, 1);
+                        camera.left = -viewHeight * aspect / 2;
+                        camera.right = viewHeight * aspect / 2;
+                        camera.top = viewHeight / 2;
+                        camera.bottom = -viewHeight / 2;
                         camera.updateProjectionMatrix();
+                        renderer.render(scene, camera);
                     };
 
                     resizeStamp();
@@ -662,8 +672,8 @@
 
                             if (progress < 0.45) {
                                 const eased = 1 - Math.pow(1 - progress / 0.45, 3);
-                                scale = 3.1 - 2.35 * eased;
-                                rotation = -0.34 + 0.24 * eased;
+                                scale = 1.2 - 0.45 * eased;
+                                rotation = -0.16 + 0.06 * eased;
                                 opacity = Math.min(1, eased * 2.6);
                             } else if (progress < 0.7) {
                                 const eased = (progress - 0.45) / 0.25;
