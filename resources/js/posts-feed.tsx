@@ -283,17 +283,21 @@ function PostsFeed({ data }: { data: FeedData }) {
                 posts.map((post) => (
                     <article
                         key={post.id}
-                        className="border-b border-[#eff3f4] px-4 py-3 transition last:border-b-0 hover:bg-[#f7f9f9]"
+                        className="relative isolate border-b border-[#eff3f4] px-4 py-3 transition-colors last:border-b-0 hover:bg-[#f7f9f9]"
                     >
-                        <div className="flex gap-3">
+                        {editingId !== post.id && (
                             <button
                                 type="button"
-                                aria-label={`View post by ${post.author}`}
+                                aria-label={`View post by ${post.author}: ${post.title}`}
+                                aria-haspopup="dialog"
                                 onClick={(event) => openPost(post, event)}
-                                className="icon-btn shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
-                            >
+                                className="absolute inset-0 z-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700"
+                            />
+                        )}
+                        <div className="flex gap-3">
+                            <div className="flex shrink-0 items-center">
                                 <DefaultAvatar name={post.author} />
-                            </button>
+                            </div>
 
                             <div className="min-w-0 flex-1">
                                 <div className="flex items-baseline gap-1.5">
@@ -355,13 +359,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                                 ) : (
                                     <>
                                         <p className="mt-0.5 text-[15px] leading-relaxed text-[#0f1419]">
-                                            <button
-                                                type="button"
-                                                onClick={(event) => openPost(post, event)}
-                                                className="text-left hover:underline"
-                                            >
-                                                {post.title}
-                                            </button>
+                                            {post.title}
                                         </p>
 
                                         <div className="mt-3 flex items-center justify-between gap-3">
@@ -373,7 +371,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                                                 {post.date}
                                             </time>
 
-                                            <div className="flex shrink-0 items-center gap-1 text-[#536471]">
+                                            <div className="relative z-10 flex shrink-0 items-center gap-1 text-[#536471]">
                                                 {post.canEdit ? (
                                                     <Button
                                                         type="button"
