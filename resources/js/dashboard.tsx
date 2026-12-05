@@ -66,9 +66,9 @@ function Composer({ data }: { data: DashboardData }) {
                     className={`w-full resize-y rounded-lg border border-[#e6e0ed] bg-[#fbf9fd] px-3 py-3 text-sm leading-6 placeholder:text-[#6d6479] ${focus}`}
                 />
                 {data.error && <p id="dashboard-post-error" role="alert" className="text-sm text-red-700">{data.error}</p>}
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-3">
                     <span id="dashboard-post-limit" className="text-xs tabular-nums text-[#62596f]">{draft.length}/255 characters</span>
-                    <button type="submit" disabled={!draft.trim()} className={`inline-flex min-h-10 items-center gap-2 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-violet-800 disabled:opacity-55 ${focus}`}>
+                    <button type="submit" disabled={!draft.trim()} className={`inline-flex min-h-11 items-center gap-2 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-violet-800 disabled:opacity-55 ${focus}`}>
                         <Send size={16} aria-hidden="true" />
                         Publish
                     </button>
@@ -103,7 +103,7 @@ function Dashboard({ data }: { data: DashboardData }) {
 
     return (
         <div className="min-h-[calc(100svh-4rem)] bg-[#f8f6fb] text-[#241e2c]">
-            <div className="mx-auto grid max-w-[84rem] gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8 xl:grid-cols-[11rem_minmax(0,1fr)_16rem] xl:px-8">
+            <div className="mx-auto grid max-w-[84rem] gap-5 px-4 py-6 sm:gap-6 sm:px-6 sm:py-8 md:grid-cols-[minmax(0,1fr)_13rem] lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-8 xl:grid-cols-[11rem_minmax(0,1fr)_16rem] xl:px-8">
                 <nav aria-label="Feed navigation" className="hidden xl:sticky xl:top-24 xl:flex xl:self-start xl:flex-col xl:gap-1">
                     {filters.map(({ title, url, active, icon: Icon }) => (
                         <a key={url} href={url} aria-current={active ? 'page' : undefined} className={`${quietLink} aria-[current=page]:bg-[#eee8f9] aria-[current=page]:text-violet-800`}>
@@ -142,7 +142,7 @@ function Dashboard({ data }: { data: DashboardData }) {
                     </section>
                 </div>
 
-                <aside aria-label="Your activity" className="min-w-0 lg:sticky lg:top-24 lg:self-start">
+                <aside aria-label="Your activity" className="min-w-0 md:sticky md:top-24 md:self-start">
                     <section className="rounded-xl border border-[#e6e0ed] bg-white p-4">
                         <div className="flex items-center gap-3">
                             <Initial name={data.user.name} />

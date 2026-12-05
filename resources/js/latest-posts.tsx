@@ -66,7 +66,7 @@ function PostCard({ post }: { post: LatestPost }) {
                         </span>
                     </div>
 
-                    <p className="mt-0.5 text-[15px] leading-relaxed text-[#0f1419]">
+                    <p className="mt-0.5 text-[15px] leading-relaxed text-[#0f1419] [overflow-wrap:anywhere]">
                         <a href={post.url} className="hover:underline">
                             {post.title}
                         </a>

@@ -121,23 +121,23 @@
             </div>
 
             <div class="relative z-10">
-                <header class="mx-auto flex h-[84px] max-w-[1240px] items-center gap-8 px-6 sm:px-8">
-                    <a href="#top" class="flex shrink-0 items-center gap-2.5" aria-label="myblog home">
+                <header class="mx-auto flex h-16 max-w-[1240px] items-center gap-3 px-4 sm:h-[84px] sm:gap-8 sm:px-8">
+                    <a href="#top" class="flex shrink-0 min-h-11 items-center gap-2.5" aria-label="myblog home">
                         <img src="{{ asset('myblog-logo.svg') }}" alt="" class="h-8 w-8">
                         <span class="text-[18px] font-bold tracking-[-0.035em]">myblog</span>
                     </a>
 
-                    <a href="{{ route('register') }}" class="get-started ml-auto inline-flex h-10 items-center justify-center px-6 text-[14px]">
+                    <a href="{{ route('register') }}" class="get-started ml-auto inline-flex h-11 items-center justify-center px-4 sm:h-10 sm:px-6 text-[14px]">
                         <span class="get-started-label">Get started</span>
                     </a>
                 </header>
 
-                <section class="relative mx-auto max-w-[1040px] cursor-pointer px-6 pb-24 pt-20 text-center select-none sm:pt-28" title="Click to stamp">
-                    <h1 class="rise text-[42px] font-semibold leading-[1.08] tracking-[-0.045em] text-black sm:text-[64px]" aria-label="A blog for YouTubers, streamers, and gamers" style="animation-delay: 40ms">
+                <section class="relative mx-auto max-w-[1040px] cursor-pointer px-3 pb-20 pt-10 text-center select-none sm:px-6 sm:pb-24 sm:pt-20 lg:pt-28" title="Click to stamp">
+                    <h1 class="rise text-4xl font-semibold leading-[1.08] sm:text-[64px] tracking-[-0.045em] text-black" aria-label="A blog for YouTubers, streamers, and gamers" style="animation-delay: 40ms">
                         <span class="block">A blog for</span>
-                        <span class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-[clamp(1rem,4vw,3rem)] tracking-tight sm:gap-3">
-                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 180ms">
-                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                        <span class="mt-3 flex flex-wrap items-center justify-center gap-2 sm:mt-4 text-[clamp(1rem,4vw,3rem)] tracking-tight sm:gap-3">
+                            <span class="chip-pop inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-3 py-1 sm:gap-2.5 sm:px-5" style="animation-delay: 180ms">
+                                <span class="relative flex size-4 shrink-0 items-center justify-center sm:size-[30px]">
                                     <svg id="youtube-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
                                         <rect width="24" height="24" rx="7" fill="#FF0033" />
                                         <path d="M10 8.2 16 12l-6 3.8z" fill="white" />
@@ -146,8 +146,8 @@
                                 </span>
                                 YouTubers
                             </span>
-                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 260ms">
-                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                            <span class="chip-pop inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-3 py-1 sm:gap-2.5 sm:px-5" style="animation-delay: 260ms">
+                                <span class="relative flex size-4 shrink-0 items-center justify-center sm:size-[30px]">
                                     <svg id="twitch-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
                                         <rect width="24" height="24" rx="7" fill="#9146FF" />
                                         <path d="M7 5.5h11v9l-3.7 3.7h-2.6l-2.5 2.3V18H7z" fill="none" stroke="white" stroke-width="1.6" stroke-linejoin="round" />
@@ -156,8 +156,8 @@
                                 </span>
                                 streamers
                             </span>
-                            <span class="chip-pop inline-flex items-center gap-2.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-4 py-1 sm:px-5" style="animation-delay: 340ms">
-                                <span class="relative flex h-[26px] w-[26px] shrink-0 items-center justify-center sm:h-[30px] sm:w-[30px]">
+                            <span class="chip-pop inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f1f1f3] px-3 py-1 sm:gap-2.5 sm:px-5" style="animation-delay: 340ms">
+                                <span class="relative flex size-4 shrink-0 items-center justify-center sm:size-[30px]">
                                     <svg id="gamepad-fallback" class="absolute inset-0 h-full w-full transition-opacity duration-300" viewBox="0 0 24 24" aria-hidden="true">
                                         <rect width="24" height="24" rx="7" fill="#0A84FF" />
                                         <path d="M8 8h8a3 3 0 0 1 3 2.4l1 4.2a1.8 1.8 0 0 1-3 1.7l-2-1.8H9l-2 1.8a1.8 1.8 0 0 1-3-1.7l1-4.2A3 3 0 0 1 8 8Z" fill="none" stroke="white" stroke-width="1.5" />
@@ -173,8 +173,8 @@
                         Share what you’re playing and making.
                     </p>
 
-                    <div class="pointer-events-none absolute inset-x-6 bottom-0 flex justify-center" aria-hidden="true">
-                        <canvas id="stamp-canvas" class="h-20 w-full max-w-[22rem]"></canvas>
+                    <div class="pointer-events-none absolute inset-x-3 bottom-0 flex justify-center sm:inset-x-6" aria-hidden="true">
+                        <canvas id="stamp-canvas" class="h-16 w-full max-w-[22rem] sm:h-20"></canvas>
                     </div>
                 </section>
 
@@ -196,11 +196,11 @@
                         ->values();
                 @endphp
 
-                <section id="features" class="relative mx-auto max-w-[1000px] px-6 pb-28">
+                <section id="features" class="relative mx-auto max-w-[1000px] px-3 pb-12 sm:px-6 sm:pb-20 lg:pb-28">
                     <x-mac-screen :posts="$latestPostCards" :large="true" />
                 </section>
 
-                <section id="latest-posts" class="relative mx-auto max-w-[1000px] px-6 pb-28">
+                <section id="latest-posts" class="relative mx-auto max-w-[1000px] px-4 pb-16 sm:px-6 lg:pb-28">
                     <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
                         <div>
                             <h2 class="text-[28px] font-semibold tracking-[-0.03em] text-black sm:text-[32px]">
@@ -627,7 +627,9 @@
             if (iosScreen) {
                 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-                if (reduced) {
+                if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    iosScreen.style.transform = 'none';
+                } else if (reduced) {
                     iosScreen.style.transform = 'rotateX(6deg) rotateY(-4deg)';
                 } else {
                     let targetX = 6;

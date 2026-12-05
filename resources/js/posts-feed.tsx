@@ -358,11 +358,11 @@ function PostsFeed({ data }: { data: FeedData }) {
                                     </div>
                                 ) : (
                                     <>
-                                        <p className="mt-0.5 text-[15px] leading-relaxed text-[#0f1419]">
+                                        <p className="mt-0.5 text-[15px] leading-relaxed text-[#0f1419] [overflow-wrap:anywhere]">
                                             {post.title}
                                         </p>
 
-                                        <div className="mt-3 flex items-center justify-between gap-3">
+                                        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                                             <time
                                                 dateTime={post.createdAt || undefined}
                                                 title={post.createdAt || undefined}
@@ -371,7 +371,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                                                 {post.date}
                                             </time>
 
-                                            <div className="relative z-10 flex shrink-0 items-center gap-1 text-[#536471]">
+                                            <div className="relative z-10 ml-auto flex shrink-0 items-center gap-1 text-[#536471]">
                                                 {post.canEdit ? (
                                                     <Button
                                                         type="button"
@@ -389,7 +389,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                                                     aria-label="Reply"
                                                     title="Reply"
                                                     onClick={(event) => openPost(post, event)}
-                                                    className="icon-btn rounded-full p-2 transition hover:bg-violet-50 hover:text-violet-600"
+                                                    className="icon-btn grid size-11 place-items-center rounded-full transition hover:bg-violet-50 hover:text-violet-600"
                                                 >
                                                     <MessageCircle
                                                         className="icon-morph h-[18px] w-[18px]"
@@ -402,7 +402,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                                                     aria-label="Share"
                                                     title="Share"
                                                     onClick={(event) => openPost(post, event)}
-                                                    className="icon-btn rounded-full p-2 transition hover:bg-violet-50 hover:text-violet-600"
+                                                    className="icon-btn grid size-11 place-items-center rounded-full transition hover:bg-violet-50 hover:text-violet-600"
                                                 >
                                                     <Share
                                                         className="icon-morph icon-bob h-[18px] w-[18px]"
@@ -427,7 +427,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                     }
                 }}
             >
-                <DialogContent className="max-h-[90vh] overflow-y-auto p-0 sm:max-w-[600px]">
+                <DialogContent className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto p-0 sm:max-h-[90dvh] sm:max-w-[600px] [&_[data-slot=dialog-close]]:size-11">
                     {selectedPost ? (
                         <div className="p-4 sm:p-5">
                             <DialogHeader>
@@ -439,7 +439,7 @@ function PostsFeed({ data }: { data: FeedData }) {
                             <div className="flex gap-3">
                                 <DefaultAvatar name={selectedPost.author} />
 
-                                <div className="min-w-0 flex-1 pr-6">
+                                <div className="min-w-0 flex-1 pr-10">
                                     <div className="flex items-baseline gap-1.5">
                                         <span className="truncate text-[15px] font-bold text-[#0f1419]">
                                             {selectedPost.author}
@@ -499,14 +499,14 @@ function PostsFeed({ data }: { data: FeedData }) {
                                             </div>
                                         </div>
                                     ) : (
-                                        <p className="mt-1 text-[16px] leading-relaxed text-[#0f1419]">
+                                        <p className="mt-1 whitespace-pre-wrap text-[16px] leading-relaxed text-[#0f1419] [overflow-wrap:anywhere]">
                                             {selectedPost.title}
                                         </p>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#eff3f4] pt-3">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#eff3f4] pt-3">
                                 <time
                                     dateTime={selectedPost.createdAt || undefined}
                                     title={selectedPost.createdAt || undefined}

@@ -426,3 +426,18 @@
         transition: none;
     }
 }
+
+.mini-feed-viewport {
+    scrollbar-width: none;
+}
+
+.mini-feed-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 1023px), (pointer: coarse) {
+    input:is([type='text'], [type='email'], [type='password'], [type='search'], [type='url']),
+    textarea {
+        font-size: 1rem;
+    }
+}

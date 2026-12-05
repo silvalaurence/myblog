@@ -46,14 +46,14 @@
         </div>
 
         <!-- Remember Me -->
-        <div class="flex items-center justify-between">
-            <label for="remember_me" class="inline-flex items-center gap-2 text-[13px] text-[#6e6e73]">
+        <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <label for="remember_me" class="inline-flex min-h-11 items-center gap-2 text-[13px] text-[#6e6e73]">
                 <input id="remember_me" type="checkbox" name="remember" class="h-4 w-4 rounded-md border-gray-300 accent-violet-600 shadow-sm focus:ring-violet-500">
                 <span>{{ __('Remember me') }}</span>
             </label>
 
             @if (Route::has('password.request'))
-                <a href="{{ route('password.request') }}" class="text-[13px] font-semibold text-violet-600 underline-offset-4 hover:underline">
+                <a href="{{ route('password.request') }}" class="inline-flex min-h-11 items-center text-[13px] font-semibold text-violet-600 underline-offset-4 hover:underline">
                     {{ __('Forgot your password?') }}
                 </a>
             @endif

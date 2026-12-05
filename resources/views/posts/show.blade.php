@@ -48,7 +48,7 @@
                         </span>
                     </div>
 
-                    <p x-show="!editing" class="mt-1 text-[16px] leading-relaxed text-[#0f1419]">
+                    <p x-show="!editing" class="mt-1 text-[16px] leading-relaxed text-[#0f1419] [overflow-wrap:anywhere]">
                         {{ $post->description }}
                     </p>
 
@@ -89,7 +89,7 @@
                         </form>
                     @endif
 
-                    <div class="mt-4 flex items-center justify-between gap-3 border-t border-[#e5e5ea] pt-3">
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e5ea] pt-3">
                         <time
                             datetime="{{ $post->created_at?->toISOString() }}"
                             title="{{ $post->created_at?->toISOString() }}"
@@ -99,7 +99,7 @@
                         </time>
 
                         @if ((int) $post->user_id === (int) auth()->id())
-                            <div class="flex shrink-0 items-center gap-2">
+                            <div class="ml-auto flex shrink-0 items-center gap-2">
                                 <button
                                     type="button"
                                     x-show="!editing"

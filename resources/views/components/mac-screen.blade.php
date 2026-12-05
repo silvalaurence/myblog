@@ -9,9 +9,9 @@
 @endphp
 
 <div class="[perspective:1400px]">
-    <div id="ios-screen" class="screen-3d rounded-[26px] bg-gradient-to-r from-[#ff8a5b] via-[#a855f7] to-[#6d28d9] p-2.5 shadow-[0_40px_80px_-30px_rgba(124,58,237,0.55)]">
+    <div id="ios-screen" class="screen-3d rounded-[20px] bg-gradient-to-r from-[#ff8a5b] via-[#a855f7] to-[#6d28d9] p-1.5 sm:rounded-[26px] sm:p-2.5 shadow-[0_40px_80px_-30px_rgba(124,58,237,0.55)]">
         <div
-            class="overflow-hidden rounded-[19px] bg-[#0c0c0e] text-white"
+            class="overflow-hidden rounded-[15px] bg-[#0c0c0e] sm:rounded-[19px] text-white"
             role="region"
             aria-label="{{ __('Mini myblog') }}"
             x-data="{
@@ -70,15 +70,15 @@
                         <span class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/75">{{ __('Sample feed') }}</span>
                     @endif
                 </div>
-                <a href="{{ auth()->check() ? route('posts.create') : route('register') }}" class="inline-flex min-h-8 items-center gap-2 rounded-full bg-violet-600 px-3 text-xs font-semibold text-white hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
+                <a href="{{ auth()->check() ? route('posts.create') : route('register') }}" class="inline-flex min-h-11 items-center gap-2 rounded-full sm:min-h-9 bg-violet-600 px-3 text-xs font-semibold text-white hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
                     {{ auth()->check() ? __('Write a post') : __('Join myblog') }}
                 </a>
             </div>
 
-            <div x-ref="viewport" @class([
-                'overflow-y-auto bg-[radial-gradient(60%_80%_at_50%_20%,rgba(124,58,237,0.28),transparent_70%)] px-4 py-3 sm:px-5',
-                'h-[280px] sm:h-[360px]' => $large,
-                'h-[180px] sm:h-[220px]' => ! $large,
+            <div x-ref="viewport" tabindex="0" role="group" aria-label="{{ __('Scrollable mini feed') }}" @class([
+                'mini-feed-viewport max-h-[52svh] overflow-y-auto focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300 bg-[radial-gradient(60%_80%_at_50%_20%,rgba(124,58,237,0.28),transparent_70%)] px-4 py-3 sm:px-5',
+                'h-64 sm:h-80 lg:h-[360px]' => $large,
+                'h-[200px] sm:h-[220px]' => ! $large,
             ])>
                 <div x-show="activePost === null" class="mx-auto max-w-2xl">
                     <p class="mb-2 text-sm font-semibold text-white/90">{{ __('Latest posts') }}</p>
@@ -88,7 +88,7 @@
                                 <button
                                     type="button"
                                     x-on:click="openPost({{ $loop->index }}, $event.currentTarget)"
-                                    class="flex w-full items-start gap-3 px-3 py-2.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
+                                    class="flex min-h-12 w-full items-start gap-3 px-3 py-2.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
                                 >
                                     <span aria-hidden="true" class="grid size-7 shrink-0 place-items-center rounded-full bg-violet-400/25 text-xs font-semibold text-violet-100">
                                         {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($post['author'], 0, 1)) }}
@@ -107,7 +107,7 @@
                 </div>
 
                 <div x-show="activePost !== null" style="display: none" class="mx-auto max-w-2xl">
-                    <button type="button" x-ref="back" x-on:click="closePost()" class="mb-3 inline-flex min-h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-violet-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300">
+                    <button type="button" x-ref="back" x-on:click="closePost()" class="mb-3 inline-flex min-h-11 items-center gap-2 rounded-md sm:min-h-9 px-2 text-sm font-medium text-violet-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300">
                         <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
                         {{ __('Back to mini feed') }}
                     </button>
@@ -120,7 +120,7 @@
                             @endif
                             <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/90">{{ $post['title'] }}</p>
                             @if (! empty($post['url']))
-                                <a href="{{ $post['url'] }}" class="mt-3 inline-block rounded text-xs font-semibold text-violet-200 hover:underline focus-visible:outline-2 focus-visible:outline-violet-300">{{ __('Open full post') }}</a>
+                                <a href="{{ $post['url'] }}" class="mt-2 inline-flex min-h-11 items-center rounded text-xs font-semibold text-violet-200 sm:min-h-9 hover:underline focus-visible:outline-2 focus-visible:outline-violet-300">{{ __('Open full post') }}</a>
                             @endif
                         </article>
                     @endforeach
