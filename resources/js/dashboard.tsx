@@ -1,7 +1,7 @@
 import { StrictMode, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
-    ArrowDown, ArrowLeft, ArrowRight, BookOpen, House, PenLine, Send, Settings, UserRound,
+    ArrowLeft, ArrowRight, BookOpen, House, PenLine, Send, Settings, UserRound,
 } from 'lucide-react';
 
 type FeedPost = {
@@ -80,18 +80,17 @@ function Composer({ data }: { data: DashboardData }) {
 
 function FeedPostCard({ post }: { post: FeedPost }) {
     return (
-        <article className="flex min-w-0 items-start gap-3 p-4 sm:p-5">
-            <Initial name={post.author} />
-            <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
-                    <p className="font-semibold [overflow-wrap:anywhere]">{post.author}</p>
-                    {post.date && <time dateTime={post.createdAt ?? undefined} className="text-xs text-[#62596f]">{post.date}</time>}
+        <article className="min-w-0">
+            <a href={post.url} className="flex items-start gap-3 p-4 transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700 sm:p-5">
+                <Initial name={post.author} />
+                <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                        <p className="font-semibold [overflow-wrap:anywhere]">{post.author}</p>
+                        {post.date && <time dateTime={post.createdAt ?? undefined} className="text-xs text-[#62596f]">{post.date}</time>}
+                    </div>
+                    <p className="mt-2 whitespace-pre-wrap text-[15px] leading-6 [overflow-wrap:anywhere]">{post.description}</p>
                 </div>
-                <p className="mt-2 whitespace-pre-wrap text-[15px] leading-6 [overflow-wrap:anywhere]">{post.description}</p>
-                <a href={post.url} className={`mt-2 inline-flex items-center gap-2 rounded text-sm font-medium text-violet-800 hover:underline ${focus}`}>
-                    Open post <ArrowRight size={16} aria-hidden="true" />
-                </a>
-            </div>
+            </a>
         </article>
     );
 }
@@ -125,16 +124,6 @@ function Dashboard({ data }: { data: DashboardData }) {
                     <Composer data={data} />
 
                     <section aria-label="Recent posts" className="overflow-hidden rounded-xl border border-[#e6e0ed] bg-white">
-                        <div className="flex flex-wrap items-center justify-between gap-x-3 border-b border-[#e6e0ed] px-4 sm:px-5">
-                            <nav aria-label="Filter posts" className="flex gap-4">
-                                {filters.map(({ title, url, active }) => (
-                                    <a key={url} href={url} aria-current={active ? 'page' : undefined} className={`flex min-h-12 items-center border-b-2 border-transparent px-1 text-sm font-medium text-[#62596f] hover:text-violet-800 aria-[current=page]:border-violet-700 aria-[current=page]:text-violet-800 ${focus}`}>
-                                        {title}
-                                    </a>
-                                ))}
-                            </nav>
-                            <span className="flex items-center gap-1.5 text-xs text-[#62596f]"><ArrowDown size={14} aria-hidden="true" /> Newest first</span>
-                        </div>
                         {data.posts.length ? (
                             <div className="divide-y divide-[#e6e0ed]">{data.posts.map((post) => <FeedPostCard key={post.id} post={post} />)}</div>
                         ) : (
