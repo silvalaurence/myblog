@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#08080a">
 
-        <title>myblog</title>
+        @include('layouts.page-title')
         <link rel="icon" type="image/svg+xml" href="{{ asset('myblog-logo.svg') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">

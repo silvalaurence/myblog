@@ -1,5 +1,4 @@
 <x-app-layout>
-    <x-slot:title>{{ __('Feed · myblog') }}</x-slot:title>
 
     @php
         $dashboardData = [

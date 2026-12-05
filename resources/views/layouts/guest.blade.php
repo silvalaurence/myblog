@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="theme-color" content="#08080a">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        @include('layouts.page-title')
         <link rel="icon" type="image/svg+xml" href="{{ asset('myblog-logo.svg') }}">
 
         <!-- Fonts -->
