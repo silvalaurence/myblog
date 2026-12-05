@@ -81,7 +81,7 @@ function Composer({ data }: { data: DashboardData }) {
 function FeedPostCard({ post }: { post: FeedPost }) {
     return (
         <article className="min-w-0">
-            <a href={post.url} className="flex items-start gap-3 p-4 transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700 sm:p-5">
+            <a href={post.url} data-no-page-transition className="flex items-start gap-3 p-4 transition-colors hover:bg-violet-50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700 sm:p-5">
                 <Initial name={post.author} />
                 <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">

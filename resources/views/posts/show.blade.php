@@ -1,14 +1,23 @@
 <x-app-layout>
+    @php
+        $fromFeed = request()->query('from') === 'feed';
+        $feedPage = request()->integer('page', 1);
+        $backUrl = $fromFeed ? route('dashboard', [
+            'feed' => request()->query('feed') === 'mine' ? 'mine' : null,
+            'page' => $feedPage > 1 ? $feedPage : null,
+        ]) : route('posts.index');
+    @endphp
+
     <div
-        data-instant-history
+        @if ($fromFeed) data-instant-history @endif
         class="mx-auto w-full max-w-[600px] px-4 py-8 sm:px-6 sm:py-10"
         style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;"
     >
-        <a href="{{ route('posts.index') }}" data-no-page-transition class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-violet-600 hover:underline">
+        <a href="{{ $backUrl }}" @if ($fromFeed) data-no-page-transition @endif class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-violet-600 hover:underline">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m15 18-6-6 6-6" />
             </svg>
-            {{ __('Back to posts') }}
+            {{ $fromFeed ? __('Back to feed') : __('Back to posts') }}
         </a>
 
         @if (session('status'))

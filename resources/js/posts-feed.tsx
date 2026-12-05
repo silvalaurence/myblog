@@ -286,11 +286,12 @@ function PostsFeed({ data }: { data: FeedData }) {
                         className="relative isolate border-b border-[#eff3f4] px-4 py-3 transition-colors last:border-b-0 hover:bg-[#f7f9f9]"
                     >
                         {editingId !== post.id && (
-                            <a
-                                href={post.url}
+                            <button
+                                type="button"
                                 aria-label={`View post by ${post.author}: ${post.title}`}
-                                data-no-page-transition
-                                className="absolute inset-0 z-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700"
+                                aria-haspopup="dialog"
+                                onClick={(event) => openPost(post, event)}
+                                className="absolute inset-0 z-0 cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-700"
                             />
                         )}
                         <div className="flex gap-3">
