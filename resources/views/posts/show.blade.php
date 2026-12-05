@@ -1,9 +1,10 @@
 <x-app-layout>
     <div
+        data-instant-history
         class="mx-auto w-full max-w-[600px] px-4 py-8 sm:px-6 sm:py-10"
         style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;"
     >
-        <a href="{{ route('posts.index') }}" class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-violet-600 hover:underline">
+        <a href="{{ route('posts.index') }}" data-no-page-transition class="inline-flex items-center gap-1.5 text-[14px] font-semibold text-violet-600 hover:underline">
             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="m15 18-6-6 6-6" />
             </svg>

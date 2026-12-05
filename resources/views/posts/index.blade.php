@@ -1,5 +1,6 @@
 <x-app-layout>
     <div
+        data-instant-history
         class="mx-auto w-full max-w-[600px] px-4 py-8 sm:px-6 sm:py-10"
         style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;"
     >

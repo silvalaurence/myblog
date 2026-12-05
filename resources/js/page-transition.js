@@ -1,4 +1,5 @@
 const SWIPE_DURATION = 450;
+const INSTANT_DESTINATION_KEY = 'myblog:instant-destination';
 const SWIPE_WORDS = ['Joshinizing', 'Lonienizing', 'Bisoynizing', 'Sabianizing'];
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -54,11 +55,11 @@ function randomizeText(overlay) {
     morphWord(text, word);
 }
 
-function createOverlay() {
+function createOverlay(animateArrival) {
     const overlay = document.createElement('div');
     const text = document.createElement('span');
 
-    overlay.className = 'page-swipe is-covering';
+    overlay.className = animateArrival ? 'page-swipe is-covering' : 'page-swipe is-reset';
     overlay.setAttribute('aria-hidden', 'true');
 
     text.className = 'page-swipe-text';
@@ -92,12 +93,22 @@ function initPageTransitions() {
         return;
     }
 
-    const overlay = createOverlay();
+    let skipArrival = false;
+    try {
+        const target = window.sessionStorage.getItem(INSTANT_DESTINATION_KEY);
+        window.sessionStorage.removeItem(INSTANT_DESTINATION_KEY);
+        skipArrival = target === window.location.href;
+    } catch {
+        // Navigation still works if session storage is unavailable.
+    }
 
-    if (!prefersReducedMotion) {
+    const navigation = performance.getEntriesByType('navigation')[0];
+    const instantHistory = document.querySelector('[data-instant-history]') && navigation?.type === 'back_forward';
+    const animateArrival = !prefersReducedMotion && !skipArrival && !instantHistory;
+    const overlay = createOverlay(animateArrival);
+
+    if (animateArrival) {
         reveal(overlay);
-    } else {
-        overlay.classList.add('is-reset');
     }
 
     document.addEventListener('click', (event) => {
@@ -132,12 +143,20 @@ function initPageTransitions() {
             return;
         }
 
-        event.preventDefault();
-
-        if (prefersReducedMotion) {
-            window.location.href = url.href;
+        if (link.hasAttribute('data-no-page-transition')) {
+            try {
+                window.sessionStorage.setItem(INSTANT_DESTINATION_KEY, url.href);
+            } catch {
+                // Leave normal link navigation available without storage.
+            }
             return;
         }
+
+        if (prefersReducedMotion) {
+            return;
+        }
+
+        event.preventDefault();
 
         if (revealTimeout) {
             window.clearTimeout(revealTimeout);
@@ -177,7 +196,7 @@ function restoreAfterHistoryNavigation() {
     void overlay.offsetWidth;
     overlay.classList.remove('is-reset');
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !document.querySelector('[data-instant-history]')) {
         randomizeText(overlay);
         reveal(overlay);
     }
