@@ -21,29 +21,16 @@
         style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;"
     >
         <div class="flex min-h-screen flex-col lg:flex-row">
-            <!-- Left: the Mac screen from the landing page -->
-            <section
-                class="relative flex min-h-[340px] flex-col justify-center overflow-hidden bg-[#08080a] px-6 py-12 lg:min-h-screen lg:w-1/2 lg:px-12"
-                x-data="{ live: true }"
-            >
-                <div class="pointer-events-none absolute inset-0" aria-hidden="true">
-                    <div class="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_10%,rgba(124,58,237,0.14),transparent_70%),radial-gradient(45%_45%_at_85%_15%,rgba(59,130,246,0.10),transparent_70%)]"></div>
-
-                    <div class="live-popups absolute inset-0 hidden lg:block" data-live-popups></div>
-                </div>
-
-                <a href="/" class="absolute left-8 top-8 z-10 flex items-center gap-2.5 text-[18px] font-bold tracking-[-0.035em] text-white">
-                    <x-application-logo class="h-8 w-8 text-[#a855f7]" />
-                    my blog
+            <section class="flex flex-col justify-between gap-8 bg-[#f3eef9] p-6 text-[#241e2c] sm:p-10 lg:min-h-screen lg:w-1/2 lg:justify-start lg:gap-20 lg:p-12">
+                <a href="{{ route('home') }}" class="flex w-fit items-center gap-2 rounded-md text-lg font-semibold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700">
+                    <x-application-logo class="size-7 text-violet-700" />
+                    <span>myblog</span>
                 </a>
 
-                <div class="mac-screen-tilt relative z-10 mx-auto w-full max-w-[560px]">
-                    <x-mac-screen />
+                <div class="max-w-md">
+                    <p class="text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">{{ __('A community blog for creators and gamers') }}</p>
+                    <p class="mt-3 text-sm leading-relaxed text-[#62596f] sm:text-base">{{ __('Share what you’re playing or making with other gamers, YouTubers, and streamers.') }}</p>
                 </div>
-
-                <p class="relative z-10 mx-auto mt-10 max-w-md text-center text-[13px] text-white/50">
-                    {{ __('Go live on YouTube, Twitch, and any stream key in one click.') }}
-                </p>
             </section>
 
             <!-- Right: the form -->

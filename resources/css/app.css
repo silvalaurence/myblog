@@ -127,14 +127,6 @@
     }
 }
 
-.screen-3d {
-    transform-style: preserve-3d;
-}
-
-.mac-screen-tilt {
-    transform-origin: center;
-}
-
 .ios-button {
     display: inline-flex;
     align-items: center;
@@ -259,105 +251,6 @@
     .page-swipe-word,
     .page-swipe-char {
         transition: none !important;
-    }
-}
-
-.live-popups {
-    position: absolute;
-    inset: 0;
-    z-index: 20;
-    overflow: hidden;
-    pointer-events: none;
-}
-
-.live-popup {
-    position: absolute;
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    min-width: 11rem;
-    max-width: 14rem;
-    border-radius: 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 0.625rem 0.75rem;
-    backdrop-filter: blur(10px);
-    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.4);
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.96);
-    animation: live-popup-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.live-popup.is-out {
-    animation: live-popup-out 0.4s ease-out forwards;
-}
-
-.live-popup-icon {
-    display: inline-flex;
-    height: 1.75rem;
-    width: 1.75rem;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 9999px;
-}
-
-.live-popup--donation .live-popup-icon {
-    background: rgba(52, 199, 89, 0.15);
-    color: #34c759;
-}
-
-.live-popup--comment .live-popup-icon {
-    background: rgba(10, 132, 255, 0.15);
-    color: #0a84ff;
-}
-
-.live-popup--like .live-popup-icon {
-    background: rgba(255, 59, 48, 0.15);
-    color: #ff3b30;
-}
-
-.live-popup-body {
-    min-width: 0;
-    line-height: 1.25;
-}
-
-.live-popup-title {
-    margin: 0;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.live-popup-sub {
-    margin: 0.125rem 0 0;
-    font-size: 0.625rem;
-    color: rgba(255, 255, 255, 0.5);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-@keyframes live-popup-in {
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-    }
-}
-
-@keyframes live-popup-out {
-    to {
-        opacity: 0;
-        transform: translate3d(0, -8px, 0) scale(0.98);
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .live-popups {
-        display: none;
     }
 }
 

@@ -4,7 +4,7 @@
             {{ __('Create your account') }}
         </h1>
         <p class="mt-2 text-[13px] leading-relaxed text-[#6e6e73]">
-            {{ __('Go live on YouTube, Twitch, and any stream key in one click.') }}
+            {{ __('Join myblog to read community posts and write your own.') }}
         </p>
     </div>
 
