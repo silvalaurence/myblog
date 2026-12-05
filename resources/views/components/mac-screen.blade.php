@@ -1,6 +1,42 @@
+@props(['posts' => null, 'large' => false])
+
+@php
+    $screenPosts = $posts ?? [
+        ['author' => 'Mira Reyes', 'title' => 'I started keeping a list of co-op games we can finish in one evening. What should go on it?'],
+        ['author' => 'Toni Santos', 'title' => 'My favorite setup upgrade was moving the mic closer and turning its gain down. The keyboard sounds much quieter in my clips now.'],
+        ['author' => 'Alex Navarro', 'title' => 'I cut a ten-minute gameplay video down to three minutes. The funny bit worked better once we got to it sooner.'],
+    ];
+@endphp
+
 <div class="[perspective:1400px]">
     <div id="ios-screen" class="screen-3d rounded-[26px] bg-gradient-to-r from-[#ff8a5b] via-[#a855f7] to-[#6d28d9] p-2.5 shadow-[0_40px_80px_-30px_rgba(124,58,237,0.55)]">
-        <div class="overflow-hidden rounded-[19px] bg-[#0c0c0e] text-white">
+        <div
+            class="overflow-hidden rounded-[19px] bg-[#0c0c0e] text-white"
+            role="region"
+            aria-label="{{ __('Mini myblog') }}"
+            x-data="{
+                activePost: null,
+                trigger: null,
+                feedScroll: 0,
+                openPost(index, trigger) {
+                    this.trigger = trigger;
+                    this.feedScroll = this.$refs.viewport.scrollTop;
+                    this.activePost = index;
+                    this.$nextTick(() => {
+                        this.$refs.viewport.scrollTop = 0;
+                        this.$refs.back.focus({ preventScroll: true });
+                    });
+                },
+                closePost() {
+                    this.activePost = null;
+                    this.$nextTick(() => {
+                        this.$refs.viewport.scrollTop = this.feedScroll;
+                        this.trigger.focus({ preventScroll: true });
+                    });
+                }
+            }"
+            x-on:keydown.escape="if (activePost !== null) closePost()"
+        >
             <div class="relative flex items-center justify-between px-5 pt-3 text-[11px] text-white/80" aria-hidden="true">
                 <span class="font-semibold">9:41</span>
                 <div class="absolute left-1/2 top-2 h-[18px] w-[74px] -translate-x-1/2 rounded-full bg-black">
@@ -26,49 +62,68 @@
                 </div>
             </div>
 
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-white/10 px-5 py-4 text-[13px]">
-                <span class="flex items-center gap-2.5 font-semibold">
-                    <svg class="h-5 w-5 text-[#a855f7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3" y="6" width="12" height="12" rx="3" />
-                        <path d="m15 10 6-3.5v11L15 14z" />
-                    </svg>
-                    Creator and gaming posts
-                </span>
-                <span class="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/70">Feed preview</span>
-
-                <div class="ml-auto flex items-center gap-4">
-                    <span
-                        class="flex items-center gap-1.5 text-[12px] text-white/60"
-                    >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                            <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z" />
-                            <circle cx="12" cy="12" r="2.5" />
-                        </svg>
-                        {{ __('Sample feed') }}
-                    </span>
-                    <span class="flex -space-x-2">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#f97316] text-[10px] font-semibold ring-2 ring-[#0c0c0e]">A</span>
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#0a84ff] text-[10px] font-semibold ring-2 ring-[#0c0c0e]">M</span>
-                    </span>
-                    <button
-                        type="button"
-                        x-on:click="showPreview = !showPreview"
-                        x-bind:class="showPreview ? 'bg-[#ff3b30]' : 'bg-[#34c759]'"
-                        x-text="showPreview ? 'Hide preview' : 'Show preview'"
-                        class="rounded-full px-3 py-1.5 text-[11px] font-semibold transition-transform duration-200 active:scale-95"
-                    >Hide preview</button>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-white/10 px-4 py-3 sm:px-5">
+                <div class="flex items-center gap-2.5">
+                    <x-application-logo class="size-5 text-[#a855f7]" />
+                    <span class="text-sm font-semibold">myblog</span>
+                    @if ($posts === null)
+                        <span class="rounded-full bg-white/10 px-2.5 py-1 text-xs text-white/75">{{ __('Sample feed') }}</span>
+                    @endif
                 </div>
+                <a href="{{ auth()->check() ? route('posts.create') : route('register') }}" class="inline-flex min-h-8 items-center gap-2 rounded-full bg-violet-600 px-3 text-xs font-semibold text-white hover:bg-violet-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300">
+                    {{ auth()->check() ? __('Write a post') : __('Join myblog') }}
+                </a>
             </div>
 
-            <div class="relative flex h-[180px] items-center justify-center bg-[radial-gradient(60%_80%_at_50%_20%,rgba(124,58,237,0.28),transparent_70%)] sm:h-[220px]">
-                <div class="absolute left-6 top-6 h-24 w-40 rounded-xl bg-white/[0.04] ring-1 ring-white/10 sm:h-32 sm:w-52"></div>
-                <div class="absolute bottom-6 right-6 h-20 w-44 rounded-xl bg-white/[0.04] ring-1 ring-white/10 sm:h-24 sm:w-56"></div>
-                <div class="relative text-center">
-                    <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-medium text-white/70 ring-1 ring-white/10">
-                        <span x-bind:class="showPreview ? 'bg-[#34c759]' : 'bg-[#8e8e93]'" class="h-1.5 w-1.5 rounded-full"></span>
-                        <span x-text="showPreview ? 'Community feed' : 'Preview hidden'">Community feed</span>
-                    </span>
-                    <p class="mt-4 text-[20px] font-semibold tracking-[-0.02em] text-white/90 sm:text-[26px]" x-show="showPreview">What are you playing this week?</p>
+            <div x-ref="viewport" @class([
+                'overflow-y-auto bg-[radial-gradient(60%_80%_at_50%_20%,rgba(124,58,237,0.28),transparent_70%)] px-4 py-3 sm:px-5',
+                'h-[280px] sm:h-[360px]' => $large,
+                'h-[180px] sm:h-[220px]' => ! $large,
+            ])>
+                <div x-show="activePost === null" class="mx-auto max-w-2xl">
+                    <p class="mb-2 text-sm font-semibold text-white/90">{{ __('Latest posts') }}</p>
+                    <ul class="overflow-hidden rounded-xl border border-white/10 bg-black/25">
+                        @forelse ($screenPosts as $post)
+                            <li class="border-b border-white/10 last:border-b-0">
+                                <button
+                                    type="button"
+                                    x-on:click="openPost({{ $loop->index }}, $event.currentTarget)"
+                                    class="flex w-full items-start gap-3 px-3 py-2.5 text-left hover:bg-white/10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-300"
+                                >
+                                    <span aria-hidden="true" class="grid size-7 shrink-0 place-items-center rounded-full bg-violet-400/25 text-xs font-semibold text-violet-100">
+                                        {{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($post['author'], 0, 1)) }}
+                                    </span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-xs font-semibold text-white">{{ $post['author'] }}</span>
+                                        <span class="mt-0.5 line-clamp-2 break-words text-xs leading-normal text-white/75">{{ $post['title'] }}</span>
+                                    </span>
+                                    <svg aria-hidden="true" class="mt-1 size-4 shrink-0 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6" /></svg>
+                                </button>
+                            </li>
+                        @empty
+                            <li class="px-3 py-6 text-sm text-white/75">{{ __('No posts yet.') }}</li>
+                        @endforelse
+                    </ul>
+                </div>
+
+                <div x-show="activePost !== null" style="display: none" class="mx-auto max-w-2xl">
+                    <button type="button" x-ref="back" x-on:click="closePost()" class="mb-3 inline-flex min-h-8 items-center gap-2 rounded-md px-2 text-sm font-medium text-violet-200 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300">
+                        <svg aria-hidden="true" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6" /></svg>
+                        {{ __('Back to mini feed') }}
+                    </button>
+
+                    @foreach ($screenPosts as $post)
+                        <article x-show="activePost === {{ $loop->index }}" class="rounded-xl border border-white/10 bg-black/25 p-4">
+                            <p class="break-words text-sm font-semibold">{{ $post['author'] }}</p>
+                            @if (! empty($post['date']))
+                                <time datetime="{{ $post['createdAt'] }}" class="mt-1 block text-xs text-white/70">{{ $post['date'] }}</time>
+                            @endif
+                            <p class="mt-3 whitespace-pre-wrap break-words text-sm leading-relaxed text-white/90">{{ $post['title'] }}</p>
+                            @if (! empty($post['url']))
+                                <a href="{{ $post['url'] }}" class="mt-3 inline-block rounded text-xs font-semibold text-violet-200 hover:underline focus-visible:outline-2 focus-visible:outline-violet-300">{{ __('Open full post') }}</a>
+                            @endif
+                        </article>
+                    @endforeach
                 </div>
             </div>
         </div>

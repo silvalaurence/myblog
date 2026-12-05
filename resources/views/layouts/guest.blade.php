@@ -24,7 +24,6 @@
             <!-- Left: the Mac screen from the landing page -->
             <section
                 class="relative flex min-h-[340px] flex-col justify-center overflow-hidden bg-[#08080a] px-6 py-12 lg:min-h-screen lg:w-1/2 lg:px-12"
-                x-data="{ showPreview: true }"
             >
                 <div class="pointer-events-none absolute inset-0" aria-hidden="true">
                     <div class="absolute inset-0 bg-[radial-gradient(60%_55%_at_15%_10%,rgba(124,58,237,0.14),transparent_70%),radial-gradient(45%_45%_at_85%_15%,rgba(59,130,246,0.10),transparent_70%)]"></div>
