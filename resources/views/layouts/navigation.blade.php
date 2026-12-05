@@ -1,91 +1,34 @@
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
-    <!-- Primary Navigation Menu -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between h-16">
-            <div class="flex">
-                <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-9 text-[#7c3aed]" />
-                    </a>
-                </div>
+@php
+    $accountUser = Auth::user();
+    $userMenuData = [
+        'name' => $accountUser->name,
+        'email' => $accountUser->email,
+        'profileUrl' => route('profile.edit'),
+        'logoutUrl' => route('logout'),
+        'csrfToken' => csrf_token(),
+    ];
+@endphp
 
-                <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                    <x-nav-link :href="route('posts.index')" :active="request()->routeIs('posts.*')">
-                        {{ __('Posts') }}
-                    </x-nav-link>
-                </div>
-            </div>
+<nav aria-label="{{ __('Main navigation') }}" class="sticky top-0 z-40 border-b border-[#e6e0ed] bg-white">
+    <div class="mx-auto flex h-16 max-w-[84rem] items-center gap-3 px-4 sm:gap-8 sm:px-6 xl:px-8">
+        <a href="{{ route('dashboard') }}" class="flex shrink-0 items-center gap-2 rounded-md text-lg font-semibold tracking-tight text-[#241e2c] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-violet-700">
+            <x-application-logo class="size-6 text-violet-700 sm:size-7" />
+            <span>myblog</span>
+        </a>
 
-            <!-- Settings Dropdown (shadcn DropdownMenu) -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
-                @php
-                    $userMenuData = [
-                        'name' => Auth::user()->name,
-                        'email' => Auth::user()->email,
-                        'handle' => '@'.strtolower(preg_replace('/[^a-zA-Z0-9]/', '', Auth::user()->name) ?? ''),
-                        'profileUrl' => route('profile.edit'),
-                        'logoutUrl' => route('logout'),
-                        'csrfToken' => csrf_token(),
-                    ];
-                @endphp
-
-                <script type="application/json" id="user-menu-data">@json($userMenuData)</script>
-
-                <div id="user-menu">
-                    <span class="text-sm text-gray-500">{{ Auth::user()->name }}</span>
-                </div>
-            </div>
-
-            <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-                        <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                        <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
-        <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-            <x-responsive-nav-link :href="route('posts.index')" :active="request()->routeIs('posts.*')">
+        <div class="flex h-full items-stretch gap-3 sm:gap-5">
+            <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')" :aria-current="request()->routeIs('dashboard') ? 'page' : null">
+                {{ __('Feed') }}
+            </x-nav-link>
+            <x-nav-link :href="route('posts.index')" :active="request()->routeIs('posts.*')" :aria-current="request()->routeIs('posts.index') ? 'page' : null">
                 {{ __('Posts') }}
-            </x-responsive-nav-link>
+            </x-nav-link>
         </div>
 
-        <!-- Responsive Settings Options -->
-        <div class="pt-4 pb-1 border-t border-gray-200">
-            <div class="px-4">
-                <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
-            </div>
-
-            <div class="mt-3 space-y-1">
-                <x-responsive-nav-link :href="route('profile.edit')">
-                    {{ __('Profile') }}
-                </x-responsive-nav-link>
-
-                <!-- Authentication -->
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-
-                    <x-responsive-nav-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-responsive-nav-link>
-                </form>
+        <div class="ml-auto flex shrink-0 items-center">
+            <script type="application/json" id="user-menu-data">@json($userMenuData)</script>
+            <div id="user-menu">
+                <a href="{{ route('profile.edit') }}" class="rounded-md px-2 py-2 text-sm font-medium text-violet-800">{{ __('Profile') }}</a>
             </div>
         </div>
     </div>
