@@ -1,3 +1,7 @@
+# myblog Git workflow
+
+After verifying changes made for the user in this repository, commit those changes and push them to `origin` on GitHub using Git Bash and the `silvalaurence` account. Leave unrelated working-tree changes out of the commit.
+
 <laravel-boost-guidelines>
 === foundation rules ===
 

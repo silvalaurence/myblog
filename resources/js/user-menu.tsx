@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ChevronDown, LogOut, UserRound } from 'lucide-react';
+import { LogOut, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
@@ -36,7 +36,10 @@ function UserMenu({ data }: { data: UserMenuData }) {
                         <Button variant="ghost" size="lg" className="gap-2 rounded-lg px-2 text-[#241e2c]">
                             <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-[#eee8f9] text-xs font-semibold text-violet-800">{initial}</span>
                             <span className="hidden max-w-36 truncate md:inline">{data.name}</span>
-                            <ChevronDown size={16} className="text-[#62596f]" aria-hidden="true" />
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true" className="account-menu-chevron size-4 text-[#62596f]">
+                                <path d="M4 6L8 10" vectorEffect="non-scaling-stroke" />
+                                <path d="M8 10L12 6" vectorEffect="non-scaling-stroke" />
+                            </svg>
                         </Button>
                     }
                 />

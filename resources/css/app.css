@@ -406,3 +406,23 @@
         transform: none !important;
     }
 }
+
+.account-menu-chevron path {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 180ms ease-out;
+}
+
+[aria-expanded='true'] .account-menu-chevron path:first-child {
+    transform: translateX(2px) scale(1.5);
+}
+
+[aria-expanded='true'] .account-menu-chevron path:last-child {
+    transform: translateX(-2px) scale(1.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .account-menu-chevron path {
+        transition: none;
+    }
+}
